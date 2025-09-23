@@ -25,11 +25,11 @@ export default function HomePage() {
     <div className="min-h-screen">
       {/* SEO and Schema Markup */}
       <SEOHead 
-        title="Delaware Golf Carts - Premier Electric Golf Cart Dealership in Delaware"
-        description="Discover premium electric golf carts from Denago and Evolution at Delaware Golf Carts. Expert sales, service, rentals, and financing throughout all Delaware counties."
-        keywords="golf carts Delaware, electric golf carts Delaware, Denago golf carts, Evolution golf carts, Delaware golf cart sales service rentals, New Castle Kent Sussex County"
+        autoGenerate={true}
+        pageType="home"
+        pageName="home"
+        h1Text="Delaware Golf Carts - Statewide Premier Dealership"
         canonicalUrl="https://delawaregolfcarts.com/"
-        ogImage="/attached_assets/a-photograph-of-a-modern-golf-cart-deale_1Cnk505HSlGhjw-TPLFg9w_nDZV9Dn5QHiGR5OY8JPBgA_1753453234033.png"
         ogType="website"
       />
       <AllSchemas 

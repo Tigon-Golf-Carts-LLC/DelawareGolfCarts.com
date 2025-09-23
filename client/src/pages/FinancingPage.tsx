@@ -110,11 +110,11 @@ export default function FinancingPage() {
   return (
     <>
       <SEOHead 
-        title="Golf Cart Financing | Delaware Golf Carts | Street Legal LSV & NEV Financing"
-        description="Apply for flexible golf cart financing with Delaware Golf Carts. Multiple financing options available for DENAGO and EVOLUTION electric vehicles. Quick approval and competitive rates."
-        keywords="golf cart financing, Delaware golf cart loans, LSV financing, NEV financing, electric vehicle financing, golf cart payment plans"
+        autoGenerate={true}
+        pageType="financing"
+        pageName="financing"
+        h1Text="Apply For Street Legal LSV, NEV & Golf Cart Financing"
         canonicalUrl="https://delawaregolfcarts.com/financing"
-        ogImage="/attached_assets/a-photograph-of-a-modern-golf-cart-deale_ZIJgnM0qSLqCnmqzAiha0w_Tcds7ckvRe6FNLFDKo_aDg_1755541056710.jpeg"
         ogType="website"
       />
 

@@ -63,11 +63,11 @@ export default function NewAboutPage() {
   return (
     <>
       <SEOHead 
-        title="About Delaware Golf Carts - Your Premier Delaware Golf Cart Dealer"
-        description="Learn about Delaware Golf Carts, Delaware's trusted golf cart dealer serving all Delaware counties with premium DENAGO and EVOLUTION vehicles since 2010."
-        keywords="Delaware golf carts, about us, golf cart dealer Delaware, DENAGO dealer, EVOLUTION dealer, New Castle Kent Sussex County"
+        autoGenerate={true}
+        pageType="about"
+        pageName="about"
+        h1Text="About Delaware Golf Carts"
         canonicalUrl="https://delawaregolfcarts.com/about"
-        ogImage="/attached_assets/a-photograph-of-a-modern-golf-cart-deale_1Cnk505HSlGhjw-TPLFg9w_nDZV9Dn5QHiGR5OY8JPBgA_1753453234033.png"
         ogType="website"
       />
       

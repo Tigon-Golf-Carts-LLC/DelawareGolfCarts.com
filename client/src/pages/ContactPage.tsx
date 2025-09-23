@@ -111,11 +111,11 @@ export default function ContactPage() {
   return (
     <>
       <SEOHead 
-        title="Contact Delaware Golf Carts - Sales & Service"
-        description="Contact Delaware Golf Carts for sales, service, and support throughout all Delaware counties. Main: 1-844-844-6638. Serving Wilmington, Dover, Rehoboth Beach, and all Delaware communities."
-        keywords="contact Delaware golf carts, golf cart sales Delaware, Delaware golf cart service, Delaware showroom"
+        autoGenerate={true}
+        pageType="contact"
+        pageName="contact"
+        h1Text="Contact Delaware Golf Carts"
         canonicalUrl="https://delawaregolfcarts.com/contact"
-        ogImage="/attached_assets/a-photograph-of-a-modern-golf-cart-deale_OlTDU4v9StGOZo5AygNb9A_bbx-4nIbSSGW4LKOIV9o3w_1753383770677.png"
         ogType="website"
       />
 
