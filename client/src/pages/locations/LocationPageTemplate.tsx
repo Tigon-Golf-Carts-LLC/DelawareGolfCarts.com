@@ -47,11 +47,12 @@ export default function LocationPageTemplate({ municipality }: LocationPageProps
   return (
     <>
       <SEOHead 
-        title={`${name} Golf Carts | DENAGO & EVOLUTION Sales & Rentals Delaware`}
-        description={`Professional golf cart sales, rentals, and service in ${name}, Delaware. DENAGO and EVOLUTION electric vehicles with expert service throughout Delaware.`}
-        keywords={`${name} golf carts, ${slug} golf cart sales, Delaware golf cart rentals, DENAGO ${name}, EVOLUTION ${name}, Delaware golf carts`}
+        autoGenerate={true}
+        pageType="location"
+        pageName="locations"
+        h1Text={`${name} Golf Carts`}
+        townName={name}
         canonicalUrl={`https://delawaregolfcarts.com${municipality.url}`}
-        ogImage="/attached_assets/a-photograph-of-a-modern-golf-cart-deale_ZIJgnM0qSLqCnmqzAiha0w_Tcds7ckvRe6FNLFDKo_aDg_1755541056710.jpeg"
         ogType="website"
       />
 
