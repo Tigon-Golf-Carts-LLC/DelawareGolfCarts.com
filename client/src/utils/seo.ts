@@ -22,7 +22,7 @@ export interface GeneratedSEO {
 }
 
 // Default Open Graph image fallback
-const DEFAULT_OG_IMAGE = "/public/og/logo.png";
+const DEFAULT_OG_IMAGE = "/attached_assets/Delaware Golf Carts (1)_1756223019614.png";
 const SITE_PHONE = "1-844-844-6638";
 const DEFAULT_OG_WIDTH = 1200;
 const DEFAULT_OG_HEIGHT = 630;
