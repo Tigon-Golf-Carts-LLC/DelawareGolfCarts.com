@@ -12,11 +12,11 @@ export default function DenagoEvCity() {
   return (
     <>
       <SEOHead 
-        title="DENAGO® EV CITY - Urban Electric Vehicle | Lehigh County Golf Carts"
-        description="Discover the DENAGO EV CITY lineup and its unique features designed for urban mobility. Street-legal NEV perfect for city transportation and neighborhood use in Lehigh County, PA."
-        keywords="DENAGO EV CITY, street legal electric vehicle, NEV, urban mobility, DENAGO dealer Lehigh County PA"
-        canonicalUrl="https://lackawannagolfcarts.com/vehicle/denago-ev-city"
-        ogImage="/attached_assets/DENAGONEVCITY_1751893047472_1753135231313.jpg"
+        autoGenerate={true}
+        pageType="vehicle"
+        pageName="vehicle"
+        h1Text="DENAGO EV CITY"
+        canonicalUrl="https://delawaregolfcarts.com/vehicle/denago-ev-city"
         ogType="product"
       />
       <VehicleSchema 
