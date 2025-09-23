@@ -1,24 +1,64 @@
 import { useEffect } from "react";
+import { generatePageSEO, PageSEOConfig, extractH1TextFromDOM } from "@/utils/seo";
 
 interface SEOHeadProps {
-  title: string;
-  description: string;
+  // Existing props for backward compatibility
+  title?: string;
+  description?: string;
   keywords?: string;
   canonicalUrl?: string;
   townName?: string;
   ogImage?: string;
   ogType?: string;
+  
+  // New props for dynamic SEO
+  autoGenerate?: boolean;
+  pageConfig?: PageSEOConfig;
+  h1Text?: string;
+  pageName?: string;
+  pageType?: 'home' | 'location' | 'vehicle' | 'service' | 'policy' | 'about' | 'contact' | 'inventory' | 'financing';
 }
 
 export default function SEOHead({ 
-  title, 
-  description, 
-  keywords = "golf carts, Sussex County, electric golf carts, golf cart sales, golf cart service, Rehoboth Beach golf carts, Delaware golf carts", 
+  // Legacy props
+  title: legacyTitle, 
+  description: legacyDescription, 
+  keywords: legacyKeywords, 
   canonicalUrl,
   townName,
-  ogImage = "/attached_assets/Delaware Golf Carts (1)_1756223019614.png",
-  ogType = "website"
+  ogImage: legacyOgImage,
+  ogType = "website",
+  
+  // New props
+  autoGenerate = false,
+  pageConfig,
+  h1Text,
+  pageName,
+  pageType
 }: SEOHeadProps) {
+  
+  // Generate dynamic SEO if autoGenerate is true
+  let finalSEO;
+  
+  if (autoGenerate || pageConfig) {
+    const config: PageSEOConfig = pageConfig || {
+      h1Text: h1Text || extractH1TextFromDOM() || undefined,
+      pageName,
+      pageType,
+      townName,
+      heroImage: legacyOgImage
+    };
+    
+    finalSEO = generatePageSEO(config);
+  }
+  
+  // Use generated SEO or fallback to legacy props
+  const title = finalSEO?.title || legacyTitle || "Delaware Golf Carts - Premier Electric Golf Cart Dealership";
+  const description = finalSEO?.description || legacyDescription || "Discover premium electric golf carts from Delaware's premier dealership with expert sales, service, and rentals statewide. Call 1-844-844-6638.";
+  const keywords = finalSEO?.keywords || legacyKeywords || "golf carts Delaware, electric golf carts, DENAGO golf carts, EVOLUTION golf carts, golf cart sales, golf cart service, golf cart rentals";
+  const ogImage = finalSEO?.ogImage || legacyOgImage || "/attached_assets/Delaware Golf Carts (1)_1756223019614.png";
+  const ogImageWidth = finalSEO?.ogImageWidth || 1200;
+  const ogImageHeight = finalSEO?.ogImageHeight || 630;
   useEffect(() => {
     // Set page title
     document.title = title;
@@ -97,7 +137,9 @@ export default function SEOHead({
     updateOGTag("og:title", title);
     updateOGTag("og:description", description);
     updateOGTag("og:type", ogType);
-    updateOGTag("og:image", `https://delawaregolfcarts.com${ogImage}`);
+    updateOGTag("og:image", ogImage.startsWith('http') ? ogImage : `https://delawaregolfcarts.com${ogImage}`);
+    updateOGTag("og:image:width", ogImageWidth.toString());
+    updateOGTag("og:image:height", ogImageHeight.toString());
     updateOGTag("og:site_name", "Delaware Golf Carts");
     updateOGTag("og:locale", "en_US");
     if (canonicalUrl) {
@@ -120,7 +162,7 @@ export default function SEOHead({
     updateTwitterTag("twitter:card", "summary_large_image");
     updateTwitterTag("twitter:title", title);
     updateTwitterTag("twitter:description", description);
-    updateTwitterTag("twitter:image", `https://delawaregolfcarts.com${ogImage}`);
+    updateTwitterTag("twitter:image", ogImage.startsWith('http') ? ogImage : `https://delawaregolfcarts.com${ogImage}`);
     updateTwitterTag("twitter:site", "@delawaregolfcarts");
     updateTwitterTag("twitter:creator", "@delawaregolfcarts");
 
@@ -216,7 +258,7 @@ export default function SEOHead({
         document.head.appendChild(script);
       }
     }
-  }, [title, description, keywords, canonicalUrl, townName, ogImage, ogType]);
+  }, [title, description, keywords, canonicalUrl, townName, ogImage, ogType, autoGenerate, pageConfig, h1Text, pageName, pageType]);
 
   return null;
 }
