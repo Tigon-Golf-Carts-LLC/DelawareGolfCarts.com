@@ -6,14 +6,21 @@ import { Link } from "wouter";
 import SEOHead from "@/components/SEOHead";
 import { getHeroBackgroundStyle } from "@/utils/backgroundImages";
 import { generateSimpleDelawareMapsEmbed } from "@/utils/delawareGoogleMaps";
+import { getNearbyMunicipalities } from "@/utils/nearbyMunicipalities";
 import type { Municipality } from "@/data/sussexCountyMunicipalities";
 
 interface LocationPageProps {
   municipality: Municipality;
 }
 
+// Swap this for the dealership's direct Google Business review link when available.
+const GOOGLE_REVIEW_URL =
+  "https://www.google.com/search?q=Delaware+Golf+Carts+reviews";
+
 export default function LocationPageTemplate({ municipality }: LocationPageProps) {
-  const { name, type, slug } = municipality;
+  const { name, slug, county, region, blurb, highlights } = municipality;
+  const nearby = getNearbyMunicipalities(slug, 4);
+  const metaDescription = blurb ? `${blurb.split(". ")[0]}.` : undefined;
   
   const servicesOffered = [
     "DENAGO Electric Golf Cart Sales",
@@ -47,11 +54,13 @@ export default function LocationPageTemplate({ municipality }: LocationPageProps
   return (
     <>
       <SEOHead 
-        autoGenerate={true}
-        pageType="location"
-        pageName="locations"
-        h1Text={`${name} Golf Carts`}
-        townName={name}
+        pageConfig={{
+          pageType: "location",
+          pageName: "locations",
+          h1Text: `${name} Golf Carts`,
+          townName: name,
+          customDescription: metaDescription,
+        }}
         canonicalUrl={`https://delawaregolfcarts.com${municipality.url}`}
         ogType="website"
       />
@@ -70,8 +79,8 @@ export default function LocationPageTemplate({ municipality }: LocationPageProps
               {name} Golf Carts
             </h1>
             <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto">
-              Premium DENAGO and EVOLUTION electric golf cart sales, rentals, and service 
-              in {name}, Delaware. Your trusted Delaware golf cart specialists.
+              {blurb ??
+                `Premium DENAGO and EVOLUTION electric golf cart sales, rentals, and service in ${name}, Delaware. Your trusted Delaware golf cart specialists.`}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="tel:1-844-844-6638">
@@ -178,6 +187,37 @@ export default function LocationPageTemplate({ municipality }: LocationPageProps
           </div>
         </section>
 
+        {/* Local Area Highlights */}
+        {highlights && highlights.length > 0 && (
+          <section className="py-16 px-4 bg-gray-50">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-10">
+                <h2 className="text-4xl font-bold mb-4 text-gray-900">
+                  Golf Carts in {name}, Delaware
+                </h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  {region && county
+                    ? `Located in ${county}, ${name} sits within ${region}. Here are some of the local landmarks and areas we proudly serve:`
+                    : `Here are some of the local landmarks and areas around ${name} we proudly serve:`}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {highlights.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center bg-white rounded-lg shadow-sm p-4"
+                  >
+                    <div className="w-10 h-10 bg-theme-orange/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                      <MapPin className="w-5 h-5 text-theme-orange" />
+                    </div>
+                    <span className="text-gray-800 font-medium">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Google Maps Section */}
         <section className="py-16 px-4 bg-gray-100">
           <div className="max-w-7xl mx-auto">
@@ -237,6 +277,119 @@ export default function LocationPageTemplate({ municipality }: LocationPageProps
                 />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Rentals & Lease internal links */}
+        <section className="py-16 px-4 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-10">
+              <h2 className="text-4xl font-bold mb-4 text-gray-900">
+                Rent or Lease a Golf Cart in {name}
+              </h2>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Not ready to buy? You can also rent or lease a street-legal golf cart in {name} and
+                across Delaware.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="shadow-lg">
+                <CardHeader>
+                  <CardTitle className="text-2xl text-gray-900">Golf Cart Rentals</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600 mb-6">
+                    Daily, weekly, and seasonal rentals delivered throughout {name}. Perfect for
+                    vacations, events, and trying before you buy.
+                  </p>
+                  <Link href="/rentals">
+                    <Button className="w-full bg-theme-orange hover:bg-orange-600 text-white">
+                      Rent a golf cart in {name}
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+              <Card className="shadow-lg">
+                <CardHeader>
+                  <CardTitle className="text-2xl text-gray-900">Golf Cart Leasing</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600 mb-6">
+                    Flexible 12, 24, and 36-month lease terms with low monthly payments. A smart
+                    option for {name} residents and businesses.
+                  </p>
+                  <Link href="/golf-cart-lease">
+                    <Button className="w-full bg-theme-primary hover:bg-blue-800 text-white">
+                      Lease options near {name}
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Nearby Communities */}
+        {nearby.length > 0 && (
+          <section className="py-16 px-4 bg-gray-50">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-10">
+                <h2 className="text-4xl font-bold mb-4 text-gray-900">
+                  Golf Cart Sales, Rentals & Service Near {name}
+                </h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Delaware Golf Carts also serves these nearby communities. Explore
+                  golf carts in the towns closest to {name}:
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {nearby.map((place) => (
+                  <Link key={place.slug} href={place.url}>
+                    <Card className="shadow-sm hover:shadow-lg transition-shadow cursor-pointer h-full">
+                      <CardContent className="flex items-center p-5">
+                        <MapPin className="w-5 h-5 text-theme-orange mr-3 flex-shrink-0" />
+                        <span className="text-gray-800 font-semibold">
+                          {place.name} Golf Carts
+                        </span>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Leave a Review Prompt */}
+        <section className="py-16 px-4 bg-white">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="flex justify-center mb-4" aria-hidden="true">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  className="w-7 h-7 text-theme-orange fill-theme-orange"
+                />
+              ))}
+            </div>
+            <h2 className="text-4xl font-bold mb-4 text-gray-900">
+              Are You a Golf Cart Customer in {name}?
+            </h2>
+            <p className="text-lg text-gray-600 mb-8">
+              If we've helped you with golf cart sales, rentals, or service in {name},
+              we'd love to hear about it. Your honest review helps neighbors across
+              Delaware find us.
+            </p>
+            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
+              <Button
+                size="lg"
+                className="bg-theme-orange hover:bg-orange-600 text-white"
+              >
+                <Star className="w-5 h-5 mr-2" />
+                Leave Us a Review
+              </Button>
+            </a>
           </div>
         </section>
 

@@ -2,9 +2,39 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import SEOHead from "@/components/SEOHead";
+import BlogSEO from "@/components/BlogSEO";
 import { Check, Phone, Users, Car } from "lucide-react";
+import { Link } from "wouter";
 import { getHeroBackgroundStyle } from "@/utils/backgroundImages";
+
+const SITE = "https://delawaregolfcarts.com";
+
+const rentalFaqs = [
+  {
+    q: "Do you offer golf cart rentals by the week in Delaware?",
+    a: "Yes. Weekly golf cart rentals are our most popular option for Delaware vacationers, with significant savings over the daily rate. A 4-passenger cart rents for $1,050 per week and a 6-passenger for $1,400 per week, fully charged and delivered to your stay.",
+  },
+  {
+    q: "Can I rent a beach golf cart in Bethany Beach or other coastal towns?",
+    a: "Absolutely. We deliver beach golf cart rentals throughout coastal Delaware including Bethany Beach, Rehoboth Beach, Lewes, Dewey Beach, Fenwick Island, and South Bethany. All rentals are street-legal with seat belts so you can cruise neighborhood streets to the beach.",
+  },
+  {
+    q: "Do you offer seasonal golf cart rentals in Delaware?",
+    a: "Yes. Our monthly rentals are ideal for seasonal residents and long stays, starting at $2,800 per month for a 4-passenger cart — a savings of over 60% versus the daily rate. For full-season or multi-month needs, ask about extended seasonal pricing.",
+  },
+  {
+    q: "Are your rental golf carts street legal?",
+    a: "All of our rental golf carts are street legal with seat belts, lights, and the safety equipment required for low-speed vehicles, so you can legally drive them on Delaware neighborhood roads posted 35 mph or less.",
+  },
+  {
+    q: "Do you deliver and pick up rental golf carts?",
+    a: "Yes. We deliver fully charged carts directly to your home, rental property, resort, or event venue and pick them up at the end of your term. A delivery fee of $6/mile applies; the first several miles may be included depending on location.",
+  },
+  {
+    q: "How much does it cost to rent a golf cart in Delaware?",
+    a: "Rentals start at $245 for a single day. Multi-day, weekly, and monthly terms lower your daily rate significantly — weekly rentals save up to 38% and monthly rentals up to 61% compared with the daily price. See the full pricing for 4-seater, 6-seater, and utility carts above.",
+  },
+];
 
 export default function RentalsPage() {
   const rentalFeatures = [
@@ -200,13 +230,41 @@ export default function RentalsPage() {
 
   return (
     <>
-      <SEOHead 
-        title="Golf Cart Rentals - Lackawanna County Golf Carts PA"
-        description="Rent premium golf carts in Lackawanna County, PA. Daily, weekly, and monthly rental options available with full insurance and delivery service."
-        keywords="golf cart rental, Lackawanna County rentals, golf cart hire, Pennsylvania golf cart rental"
-        canonicalUrl="https://lackawannagolfcarts.com/rentals"
-        ogImage="/attached_assets/a-photograph-of-a-modern-golf-cart-deale_OlTDU4v9StGOZo5AygNb9A_bbx-4nIbSSGW4LKOIV9o3w_1753383770677.png"
-        ogType="website"
+      <BlogSEO
+        title="Golf Cart Rentals Delaware: Daily, Weekly & Seasonal | DGC"
+        description="Rent street-legal golf carts in Delaware. Daily, weekly, and seasonal rentals with insurance and delivery to Rehoboth, Bethany Beach, Lewes & statewide. Call 1-844-844-6638."
+        canonicalUrl={`${SITE}/rentals`}
+        image="/attached_assets/generated_images/blog-de-rentals-guide.png"
+        imageAlt="Family riding a street-legal electric golf cart rental on a Delaware coastal street"
+        type="website"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              name: "Golf Cart Rentals",
+              serviceType: "Golf cart rental",
+              provider: {
+                "@type": "AutoDealer",
+                name: "Delaware Golf Carts",
+                telephone: "+1-844-844-6638",
+                url: SITE,
+              },
+              areaServed: { "@type": "State", name: "Delaware" },
+              description:
+                "Daily, weekly, and seasonal street-legal golf cart rentals delivered throughout Delaware.",
+              url: `${SITE}/rentals`,
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: rentalFaqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ],
+        }}
       />
 
       <div className="min-h-screen bg-gray-50">
@@ -214,10 +272,10 @@ export default function RentalsPage() {
         <section className="relative py-20 px-4 bg-gradient-to-r from-theme-primary to-blue-700 text-white bg-cover bg-center bg-no-repeat" style={getHeroBackgroundStyle("rentals")}>
           <div className="max-w-7xl mx-auto text-center">
             <h1 className="text-5xl font-bold mb-6">
-              Golf Cart Rentals in Lackawanna County
+              Golf Cart Rentals in Delaware
             </h1>
             <p className="text-xl mb-8 max-w-3xl mx-auto">
-              Rent premium electric golf carts throughout Lackawanna County, Pennsylvania. Perfect for events, vacations, and special occasions.
+              Rent premium street-legal electric golf carts throughout Delaware — from Rehoboth Beach and Bethany Beach to Lewes and beyond. Daily, weekly, and seasonal options perfect for vacations, events, and special occasions.
             </p>
             <a href="tel:1-844-844-6638">
               <Button size="lg" className="bg-theme-orange hover:bg-orange-600 text-white">
@@ -232,7 +290,7 @@ export default function RentalsPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold mb-8 text-gray-900">
-                Why Choose Lackawanna County Golf Cart Rentals?
+                Why Choose Delaware Golf Cart Rentals?
               </h2>
             </div>
 
@@ -270,6 +328,80 @@ export default function RentalsPage() {
           plans={utilityPlans}
           subtitle="Choose the perfect rental duration for your needs"
         />
+
+        {/* Rental Options by Duration */}
+        <section className="py-16 px-4 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold mb-4 text-gray-900">
+                Golf Cart Rental Options by Duration
+              </h2>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Whether you need a cart for an afternoon or the whole season, we have a Delaware
+                rental term that fits.
+              </p>
+            </div>
+
+            <div className="space-y-10">
+              <div>
+                <h2 className="text-2xl font-bold text-theme-primary mb-3">
+                  Daily Golf Cart Rentals in Delaware
+                </h2>
+                <p className="text-gray-700 leading-relaxed">
+                  Need a cart for a single day? Daily golf cart rentals are perfect for weddings,
+                  family reunions, golf outings, and quick beach trips. Carts arrive fully charged
+                  and street legal, starting at $245/day for a 4-passenger cart. We deliver across
+                  Delaware including Rehoboth Beach, Dewey Beach, and Lewes.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="text-2xl font-bold text-theme-primary mb-3">
+                  Weekly Golf Cart Rentals in Delaware
+                </h2>
+                <p className="text-gray-700 leading-relaxed">
+                  Booking a beach week? A golf cart rental by the week in Delaware is the most
+                  popular choice for vacationers, with weekly rates saving up to 38% over the daily
+                  price. Cruise to the boardwalk, restaurants, and the sand in Bethany Beach,
+                  Fenwick Island, and South Bethany — we deliver right to your rental property.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="text-2xl font-bold text-theme-primary mb-3">
+                  Seasonal & Monthly Golf Cart Rentals in Delaware
+                </h2>
+                <p className="text-gray-700 leading-relaxed">
+                  Seasonal residents and snowbirds love our monthly and seasonal golf cart rentals,
+                  starting at $2,800/month — a savings of more than 60% versus daily pricing. It's
+                  the easy way to enjoy a cart all summer without the commitment of buying. Prefer a
+                  longer-term commitment with the option to own?{" "}
+                  <Link href="/golf-cart-lease" className="text-theme-orange underline font-medium">
+                    Explore our golf cart lease options
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-16 px-4 bg-gray-100">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-4xl font-bold mb-8 text-gray-900 text-center">
+              Golf Cart Rental FAQs
+            </h2>
+            <div className="space-y-6">
+              {rentalFaqs.map((faq, index) => (
+                <div key={index} className="border-b border-gray-200 pb-6">
+                  <h3 className="text-xl font-semibold text-theme-primary mb-2">{faq.q}</h3>
+                  <p className="text-gray-700 leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Need Help Section */}
         <section className="py-16 px-4 bg-white">

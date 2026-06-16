@@ -22,6 +22,7 @@ import NewServicesPage from "@/pages/NewServicesPage";
 import NewAboutPage from "@/pages/NewAboutPage";
 import EcoImpactPage from "@/pages/EcoImpactPage";
 import FinancingPage from "@/pages/FinancingPage";
+import GolfCartLeasePage from "@/pages/GolfCartLeasePage";
 import BlogIndexPage from "@/pages/BlogIndexPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 
@@ -163,6 +164,7 @@ export default function App() {
             <Route path="/thank-you" component={ThankYouPage} />
             <Route path="/showroom" component={ShowroomPage} />
             <Route path="/financing" component={FinancingPage} />
+            <Route path="/golf-cart-lease" component={GolfCartLeasePage} />
             <Route path="/eco-impact" component={EcoImpactPage} />
 
             {/* Blog */}
