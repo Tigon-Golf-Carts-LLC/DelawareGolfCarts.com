@@ -223,7 +223,6 @@ Crawl-delay: 0
 
 # SITEMAP LOCATIONS
 Sitemap: https://delawaregolfcarts.com/sitemap.xml
-Sitemap: https://delawaregolfcarts.com/public/sitemap.xml
 
 # BUSINESS INFORMATION
 # Company: Delaware Golf Carts
