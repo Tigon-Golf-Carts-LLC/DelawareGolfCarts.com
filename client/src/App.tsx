@@ -15,6 +15,7 @@ import EvolutionPage from "@/pages/EvolutionPage";
 import DenagoDealerPage from "@/pages/DenagoDealerPage";
 import EvolutionClassic4ProPage from "@/pages/EvolutionClassic4ProPage";
 import GolfCartSalesPage from "@/pages/GolfCartSalesPage";
+import GolfCartBatteryServicePage from "@/pages/GolfCartBatteryServicePage";
 import VehicleDetailPage from "@/pages/VehicleDetailPage";
 import ContactPage from "@/pages/ContactPage";
 import ThankYouPage from "@/pages/ThankYouPage";
@@ -158,6 +159,7 @@ export default function App() {
             <Route path="/inventory" component={NewInventoryPage} />
             <Route path="/rentals" component={RentalsPage} />
             <Route path="/services" component={NewServicesPage} />
+            <Route path="/golf-cart-battery-service-delaware" component={GolfCartBatteryServicePage} />
             <Route path="/about" component={NewAboutPage} />
             <Route path="/denago" component={DenagoPage} />
             <Route path="/evolution" component={EvolutionPage} />

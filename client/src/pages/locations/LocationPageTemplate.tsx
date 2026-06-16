@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Phone, Mail, Clock, Star, Shield, Truck, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Star, Shield, Truck, ArrowRight, Waves, CalendarDays, Sun } from "lucide-react";
 import { Link } from "wouter";
 import SEOHead from "@/components/SEOHead";
 import { getHeroBackgroundStyle } from "@/utils/backgroundImages";
@@ -9,15 +9,23 @@ import { generateSimpleDelawareMapsEmbed } from "@/utils/delawareGoogleMaps";
 import { getNearbyMunicipalities } from "@/utils/nearbyMunicipalities";
 import type { Municipality } from "@/data/sussexCountyMunicipalities";
 
+interface CoastalContent {
+  beachAccess: string;
+  ordinance: string;
+  seasonal: string;
+  delivery: string;
+}
+
 interface LocationPageProps {
   municipality: Municipality;
+  coastal?: CoastalContent;
 }
 
 // Swap this for the dealership's direct Google Business review link when available.
 const GOOGLE_REVIEW_URL =
   "https://www.google.com/search?q=Delaware+Golf+Carts+reviews";
 
-export default function LocationPageTemplate({ municipality }: LocationPageProps) {
+export default function LocationPageTemplate({ municipality, coastal }: LocationPageProps) {
   const { name, slug, county, region, blurb, highlights } = municipality;
   const nearby = getNearbyMunicipalities(slug, 4);
   const metaDescription = blurb ? `${blurb.split(". ")[0]}.` : undefined;
@@ -225,6 +233,92 @@ export default function LocationPageTemplate({ municipality }: LocationPageProps
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* Coastal / Beach Community Section */}
+        {coastal && (
+          <section className="py-16 px-4 bg-white border-t border-gray-100">
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-12">
+                <Badge className="bg-theme-orange text-white px-5 py-2 text-sm font-bold mb-4">
+                  DELAWARE BEACH COMMUNITY
+                </Badge>
+                <h2 className="text-4xl font-bold mb-4 text-gray-900">
+                  Golf Carts for the {name} Beach Lifestyle
+                </h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  {name} is one of Delaware's coastal communities, and a street-legal golf cart is
+                  one of the easiest ways to enjoy it. Here's how we help residents and summer
+                  visitors get around.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <Card className="border-none shadow-lg">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-theme-orange/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Waves className="w-6 h-6 text-theme-orange" />
+                      </div>
+                      <CardTitle className="text-xl text-gray-900">Beach &amp; Boardwalk Access</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600">{coastal.beachAccess}</p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-none shadow-lg">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-theme-orange/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Shield className="w-6 h-6 text-theme-orange" />
+                      </div>
+                      <CardTitle className="text-xl text-gray-900">Street-Legal &amp; Town Rules</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600">{coastal.ordinance}</p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-none shadow-lg">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-theme-orange/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <CalendarDays className="w-6 h-6 text-theme-orange" />
+                      </div>
+                      <CardTitle className="text-xl text-gray-900">Seasonal Rentals</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600">{coastal.seasonal}</p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-none shadow-lg">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-theme-orange/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Truck className="w-6 h-6 text-theme-orange" />
+                      </div>
+                      <CardTitle className="text-xl text-gray-900">Local Delivery</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600">{coastal.delivery}</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <p className="text-sm text-gray-500 text-center mt-8 max-w-3xl mx-auto">
+                <Sun className="w-4 h-4 inline-block text-theme-orange mr-1 align-text-bottom" />
+                Golf cart road use in {name} is regulated by Delaware state law and local town
+                ordinances. Please confirm current rules with the Town of {name} before operating on
+                public streets — we're happy to help you choose a compliant, street-legal cart.
+              </p>
             </div>
           </section>
         )}

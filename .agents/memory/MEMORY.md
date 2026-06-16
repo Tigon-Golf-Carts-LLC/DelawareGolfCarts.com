@@ -1,2 +1,3 @@
 - [Stale template sitemaps](stale-template-sitemaps.md) — served sitemap.xml is for carbongolfcarts.com/lackawannagolfcarts.com, not delawaregolfcarts.com; regenerate before SEO work.
-- [Location pages enrichment](location-pages-enrichment.md) — 58 towns share one template; nearby links computed from coordinates (no fabrication); reviews are prompts only, never fake.
+- [Location pages enrichment](location-pages-enrichment.md) — 58 towns share one template; nearby links computed from coordinates (no fabrication); reviews are prompts only, never fake. Template now has optional `coastal` prop for beach towns.
+- [Schema clone-rot](schema-clone-rot.md) — structured-data layer still describes "Lackawanna County PA" sitewide + has fabricated 4.8/156 rating & fake review authors; remove fabrications, get consent for full DE cleanup.
