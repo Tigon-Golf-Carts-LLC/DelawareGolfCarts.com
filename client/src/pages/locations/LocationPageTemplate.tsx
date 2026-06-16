@@ -143,6 +143,17 @@ export default function LocationPageTemplate({ municipality }: LocationPageProps
                       </div>
                     ))}
                   </div>
+                  <p className="text-gray-700 mt-6 pt-6 border-t border-gray-200">
+                    Explore the brands we carry:{" "}
+                    <Link href="/denago-golf-carts-delaware" className="text-theme-orange underline font-medium">
+                      Denago golf carts in Delaware
+                    </Link>{" "}
+                    and the{" "}
+                    <Link href="/evolution-classic-4-pro-delaware" className="text-theme-orange underline font-medium">
+                      Evolution Classic 4 Pro
+                    </Link>
+                    .
+                  </p>
                 </CardContent>
               </Card>
 

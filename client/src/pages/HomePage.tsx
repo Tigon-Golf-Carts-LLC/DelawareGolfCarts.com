@@ -174,14 +174,14 @@ export default function HomePage() {
               <h3 className="font-semibold text-gray-700 mb-2">EZ-GO</h3>
               <p className="text-sm text-gray-600">Reliable and efficient golf cart solutions</p>
             </div>
-            <div className="bg-gray-100 p-6 rounded-lg text-center">
+            <Link href="/denago-golf-carts-delaware" className="bg-gray-100 p-6 rounded-lg text-center hover:bg-gray-200 transition-colors block">
               <h3 className="font-semibold text-gray-700 mb-2">Denago</h3>
-              <p className="text-sm text-gray-600">High-quality performance golf carts</p>
-            </div>
-            <div className="bg-gray-100 p-6 rounded-lg text-center">
+              <p className="text-sm text-gray-600">Denago golf carts in Delaware</p>
+            </Link>
+            <Link href="/evolution-classic-4-pro-delaware" className="bg-gray-100 p-6 rounded-lg text-center hover:bg-gray-200 transition-colors block">
               <h3 className="font-semibold text-gray-700 mb-2">Evolution</h3>
-              <p className="text-sm text-gray-600">Luxury golf carts with premium features</p>
-            </div>
+              <p className="text-sm text-gray-600">Evolution Classic 4 Pro &amp; more</p>
+            </Link>
             <div className="bg-gray-100 p-6 rounded-lg text-center">
               <h3 className="font-semibold text-gray-700 mb-2">Tomberlin</h3>
               <p className="text-sm text-gray-600">Street-legal LSV and golf cart options</p>
