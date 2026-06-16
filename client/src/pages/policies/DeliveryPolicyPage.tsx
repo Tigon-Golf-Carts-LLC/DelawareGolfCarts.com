@@ -5,9 +5,9 @@ export default function DeliveryPolicyPage() {
   return (
     <>
       <SEOHead 
-        title="Delivery Policy | Lackawanna County Golf Carts"
-        description="Learn about delivery options, fees, and policies for golf cart purchases and rentals in Lackawanna County, Pennsylvania. Free delivery zones and scheduling information."
-        keywords="delivery policy, golf cart delivery, Lackawanna County delivery, Pennsylvania golf cart shipping"
+        title="Delivery Policy | Delaware Golf Carts"
+        description="Learn about delivery options, fees, and policies for golf cart purchases and rentals in Delaware. Free delivery zones and scheduling information."
+        keywords="delivery policy, golf cart delivery, Delaware delivery, Delaware golf cart shipping"
       />
       
       {/* Hero Section */}
@@ -17,7 +17,7 @@ export default function DeliveryPolicyPage() {
             Delivery Policy
           </h1>
           <p className="text-xl mb-8 max-w-3xl mx-auto">
-            Comprehensive delivery services throughout Pennsylvania and surrounding areas for golf cart sales and rentals.
+            Comprehensive delivery services throughout Delaware and surrounding areas for golf cart sales and rentals.
           </p>
         </div>
       </section>
@@ -33,7 +33,7 @@ export default function DeliveryPolicyPage() {
             <div className="prose max-w-none">
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Delivery Overview</h2>
               <p className="mb-6">
-                Lackawanna County Golf Carts offers comprehensive delivery services throughout Pennsylvania 
+                Delaware Golf Carts offers comprehensive delivery services throughout Delaware 
                 and surrounding areas. Our delivery policy ensures safe, timely, and professional 
                 transport of your golf cart purchase or rental.
               </p>
@@ -42,9 +42,9 @@ export default function DeliveryPolicyPage() {
               <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Free Delivery Zone</h3>
               <p className="mb-4">Complimentary delivery within:</p>
               <ul className="list-disc pl-6 mb-6">
-                <li>All Lackawanna County municipalities (39 locations)</li>
-                <li>20-mile radius from TIGON Golf Carts Pocono location</li>
-                <li>15-mile radius from TIGON Golf Carts Scranton location</li>
+                <li>Communities throughout our Delaware service area</li>
+                <li>Local delivery zones within our primary service area</li>
+                <li>Contact us to confirm free delivery availability for your address</li>
                 <li>Minimum purchase of $5,000 for golf cart sales</li>
                 <li>All rental deliveries within city limits</li>
               </ul>
@@ -52,10 +52,8 @@ export default function DeliveryPolicyPage() {
               <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Extended Delivery Zone</h3>
               <p className="mb-4">Delivery available with fees to:</p>
               <ul className="list-disc pl-6 mb-6">
-                <li>Philadelphia and surrounding counties</li>
-                <li>Lancaster County</li>
-                <li>Lehigh Valley region</li>
-                <li>Central Pennsylvania locations</li>
+                <li>Delaware locations beyond the free delivery zone</li>
+                <li>Neighboring regions by prior arrangement</li>
                 <li>Fee: $6 per mile beyond free delivery zone</li>
               </ul>
 
@@ -84,7 +82,7 @@ export default function DeliveryPolicyPage() {
                 <li>Available for orders placed before 2:00 PM</li>
                 <li>Subject to vehicle availability</li>
                 <li>Additional $50 rush delivery fee within free zone</li>
-                <li>Limited to Lackawanna County municipalities</li>
+                <li>Limited to Delaware municipalities</li>
               </ul>
 
               <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Standard Rental Delivery</h3>
@@ -154,10 +152,10 @@ export default function DeliveryPolicyPage() {
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Contact Delivery Department</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
                 <p className="mb-2"><strong>Delivery Scheduling</strong></p>
-                <p className="mb-2">Lackawanna County Golf Carts</p>
-                <p className="mb-2">Email: info@lackawannagolfcarts.com</p>
+                <p className="mb-2">Delaware Golf Carts</p>
+                <p className="mb-2">Email: info@delawaregolfcarts.com</p>
                 <p className="mb-2">Phone: 1-844-844-6638</p>
-                <p className="mb-2">Serving Lackawanna County, Pennsylvania</p>
+                <p className="mb-2">Serving Delaware</p>
                 <p className="mb-2">Hours: Monday-Saturday 8:00 AM - 6:00 PM</p>
                 <p>Sunday: 10:00 AM - 4:00 PM</p>
               </div>

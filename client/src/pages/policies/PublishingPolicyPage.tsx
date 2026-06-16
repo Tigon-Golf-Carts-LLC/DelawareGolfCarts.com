@@ -5,9 +5,9 @@ export default function PublishingPolicyPage() {
   return (
     <>
       <SEOHead 
-        title="Publishing Policy | Lackawanna County Golf Carts"
-        description="Learn about Lackawanna County Golf Carts' content publishing standards, guidelines for user-generated content, and editorial policies for our Pennsylvania website."
-        keywords="publishing policy, content policy, Lackawanna County golf carts, editorial guidelines"
+        title="Publishing Policy | Delaware Golf Carts"
+        description="Learn about Delaware Golf Carts' content publishing standards, guidelines for user-generated content, and editorial policies for our Delaware website."
+        keywords="publishing policy, content policy, Delaware golf carts, editorial guidelines"
       />
       
       {/* Hero Section */}
@@ -33,9 +33,9 @@ export default function PublishingPolicyPage() {
             <div className="prose max-w-none">
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Content Publishing Standards</h2>
               <p className="mb-6">
-                Lackawanna County Golf Carts maintains high standards for all content published on our website, 
+                Delaware Golf Carts maintains high standards for all content published on our website, 
                 social media channels, and marketing materials. This policy ensures accuracy, professionalism, 
-                and compliance with Pennsylvania business regulations.
+                and compliance with Delaware business regulations.
               </p>
 
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Editorial Guidelines</h2>
@@ -100,7 +100,7 @@ export default function PublishingPolicyPage() {
               <ul className="list-disc pl-6 mb-6">
                 <li>All claims substantiated with supporting evidence</li>
                 <li>Federal Trade Commission guidelines followed</li>
-                <li>Pennsylvania consumer protection laws observed</li>
+                <li>Delaware consumer protection laws observed</li>
                 <li>Clear disclosure of any paid partnerships</li>
                 <li>Honest representation of products and services</li>
               </ul>
@@ -173,11 +173,11 @@ export default function PublishingPolicyPage() {
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Contact Content Team</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
                 <p className="mb-2"><strong>Content and Marketing Department</strong></p>
-                <p className="mb-2">Lackawanna County Golf Carts</p>
-                <p className="mb-2">Email: info@lackawannagolfcarts.com</p>
+                <p className="mb-2">Delaware Golf Carts</p>
+                <p className="mb-2">Email: info@delawaregolfcarts.com</p>
                 <p className="mb-2">Phone: 1-844-844-6638</p>
                 <p className="mb-2">For content corrections or suggestions</p>
-                <p className="mb-2">Website: lackawannagolfcarts.com</p>
+                <p className="mb-2">Website: delawaregolfcarts.com</p>
                 <p>Response time: 24-48 hours for content inquiries</p>
               </div>
             </div>

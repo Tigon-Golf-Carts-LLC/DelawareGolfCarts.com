@@ -5,9 +5,9 @@ export default function StaffingReportPage() {
   return (
     <>
       <SEOHead 
-        title="Staffing Report | Lackawanna County Golf Carts"
-        description="Learn about Lackawanna County Golf Carts' staffing structure, employment practices, and workforce development in Pennsylvania."
-        keywords="staffing report, employment, Lackawanna County golf carts, workforce Pennsylvania"
+        title="Staffing Report | Delaware Golf Carts"
+        description="Learn about Delaware Golf Carts' staffing structure, employment practices, and workforce development in Delaware."
+        keywords="staffing report, employment, Delaware golf carts, workforce Delaware"
       />
       
       {/* Hero Section */}
@@ -17,7 +17,7 @@ export default function StaffingReportPage() {
             Staffing Report
           </h1>
           <p className="text-xl mb-8 max-w-3xl mx-auto">
-            Transparency on our employment practices, workforce composition, and professional development initiatives in Pennsylvania.
+            Transparency on our employment practices, workforce composition, and professional development initiatives in Delaware.
           </p>
         </div>
       </section>
@@ -33,8 +33,8 @@ export default function StaffingReportPage() {
             <div className="prose max-w-none">
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Executive Summary</h2>
               <p className="mb-6">
-                Lackawanna County Golf Carts maintains a dedicated workforce committed to providing 
-                exceptional golf cart sales, rental, and service throughout Pennsylvania. This 
+                Delaware Golf Carts maintains a dedicated workforce committed to providing 
+                exceptional golf cart sales, rental, and service throughout Delaware. This 
                 annual staffing report provides transparency on our employment practices, 
                 workforce composition, and professional development initiatives.
               </p>
@@ -53,9 +53,9 @@ export default function StaffingReportPage() {
 
               <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Location Distribution</h3>
               <ul className="list-disc pl-6 mb-6">
-                <li><strong>TIGON Golf Carts Pocono Pines:</strong> 18 employees</li>
-                <li><strong>TIGON Golf Carts Scranton-Wilkes-Barre:</strong> 14 employees</li>
-                <li><strong>Mobile Service Teams:</strong> 6 employees</li>
+                <li><strong>Showroom &amp; Sales:</strong> Delaware-based team</li>
+                <li><strong>Service &amp; Parts:</strong> Delaware-based team</li>
+                <li><strong>Mobile Service Teams:</strong> Delaware-based team</li>
               </ul>
 
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Departmental Structure</h2>
@@ -117,7 +117,7 @@ export default function StaffingReportPage() {
 
               <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Compensation and Benefits</h3>
               <ul className="list-disc pl-6 mb-6">
-                <li><strong>Starting Wages:</strong> Above Pennsylvania minimum wage for all positions</li>
+                <li><strong>Starting Wages:</strong> Competitive wages for all positions</li>
                 <li><strong>Health Insurance:</strong> Available to all full-time employees</li>
                 <li><strong>Paid Time Off:</strong> 15-25 days annually based on tenure</li>
                 <li><strong>Retirement Plan:</strong> 401(k) with company matching available</li>
@@ -219,21 +219,21 @@ export default function StaffingReportPage() {
 
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Community Impact</h2>
               <ul className="list-disc pl-6 mb-6">
-                <li><strong>Local Hiring:</strong> 85% of employees are Lackawanna County residents</li>
+                <li><strong>Local Hiring:</strong> We prioritize hiring locally within Delaware</li>
                 <li><strong>Economic Impact:</strong> $2.1 million in local payroll annually</li>
                 <li><strong>Volunteer Hours:</strong> 240 hours of community service by employees</li>
                 <li><strong>Educational Partnerships:</strong> Internship programs with 3 local schools</li>
-                <li><strong>Local Supplier Preference:</strong> Supporting Pennsylvania businesses</li>
+                <li><strong>Local Supplier Preference:</strong> Supporting Delaware businesses</li>
               </ul>
 
               <h2 className="text-2xl font-bold text-theme-primary mt-8 mb-4">Contact Human Resources</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
                 <p className="mb-2"><strong>Human Resources Department</strong></p>
-                <p className="mb-2">Lackawanna County Golf Carts</p>
-                <p className="mb-2">Email: info@lackawannagolfcarts.com</p>
+                <p className="mb-2">Delaware Golf Carts</p>
+                <p className="mb-2">Email: info@delawaregolfcarts.com</p>
                 <p className="mb-2">Phone: 1-844-844-6638</p>
-                <p className="mb-2">Serving Lackawanna County, Pennsylvania</p>
-                <p className="mb-2">Website: lackawannagolfcarts.com</p>
+                <p className="mb-2">Serving Delaware</p>
+                <p className="mb-2">Website: delawaregolfcarts.com</p>
                 <p>Career opportunities and employment inquiries welcome</p>
               </div>
             </div>
