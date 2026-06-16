@@ -22,6 +22,8 @@ import NewServicesPage from "@/pages/NewServicesPage";
 import NewAboutPage from "@/pages/NewAboutPage";
 import EcoImpactPage from "@/pages/EcoImpactPage";
 import FinancingPage from "@/pages/FinancingPage";
+import BlogIndexPage from "@/pages/BlogIndexPage";
+import BlogPostPage from "@/pages/BlogPostPage";
 
 // Delaware County Pages
 import NewCastleCountyPage from "@/pages/counties/NewCastleCountyPage";
@@ -162,6 +164,11 @@ export default function App() {
             <Route path="/showroom" component={ShowroomPage} />
             <Route path="/financing" component={FinancingPage} />
             <Route path="/eco-impact" component={EcoImpactPage} />
+
+            {/* Blog */}
+            <Route path="/blog" component={BlogIndexPage} />
+            <Route path="/blog/page/:page" component={BlogIndexPage} />
+            <Route path="/blog/:slug" component={BlogPostPage} />
             <Route path="/privacy" component={PrivacyPolicyPage} />
             <Route path="/terms" component={TermsOfServicePage} />
             

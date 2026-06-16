@@ -20,6 +20,7 @@ export default function Navigation() {
     { path: "/rentals", label: "Rentals" },
     { path: "/services", label: "Services" },
     { path: "/showroom", label: "Showroom" },
+    { path: "/blog", label: "Blog" },
     { path: "/contact", label: "Contact" },
   ];
 

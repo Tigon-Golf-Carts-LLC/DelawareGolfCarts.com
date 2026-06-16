@@ -1,0 +1,1 @@
+- [Stale template sitemaps](stale-template-sitemaps.md) — served sitemap.xml is for carbongolfcarts.com/lackawannagolfcarts.com, not delawaregolfcarts.com; regenerate before SEO work.

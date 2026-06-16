@@ -1,0 +1,74 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "bvcA3UGu9-_i4j8UdHY-n"
+uri = "file://attached_assets/generated_images/blog-de-buyers-guide.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JhU2ac_mEWo-7vNQFoB2z"
+uri = "file://attached_assets/generated_images/blog-de-rentals-guide.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "L1CJGNbWDTk5bFFpu5gY8"
+uri = "file://attached_assets/generated_images/blog-rehoboth-pillar.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "tU2hbUrRu4VX33yQPQiwQ"
+uri = "file://attached_assets/generated_images/blog-rehoboth-streetlegal.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "fYg7IczUg1zNz9vZMb7Gx"
+uri = "file://attached_assets/generated_images/blog-bethany-pillar.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "KoyCiO5ETjGor7NtmCNxp"
+uri = "file://attached_assets/generated_images/blog-lewes.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "9dxBMqgM4m1uXSYMf3Q5d"
+uri = "file://attached_assets/generated_images/blog-de-streetlegal-financing.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "PUXL5J_U1QJgXLk0x49A0"
+uri = "file://attached_assets/generated_images/blog-bethany-battery.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Xip9RVfu_YsolzoitwqnB"
+uri = "file://attached_assets/generated_images/blog-selbyville.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "-zwqC-kmb1PqBCk1lRo55"
+uri = "file://attached_assets/generated_images/blog-millsboro.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "rZDncNyq0DdB13FPPWcJ-"
+uri = "file://attached_assets/generated_images/blog-dover.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "VS1tUGjMhvV2KD_pJdAxK"
+uri = "file://attached_assets/generated_images/blog-milton.png"
+type = "image"
+title = "generated_image"
