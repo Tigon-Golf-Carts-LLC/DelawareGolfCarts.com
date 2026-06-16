@@ -231,8 +231,8 @@ export default function RentalsPage() {
   return (
     <>
       <BlogSEO
-        title="Golf Cart Rentals Delaware: Daily, Weekly & Seasonal | DGC"
-        description="Rent street-legal golf carts in Delaware. Daily, weekly, and seasonal rentals with insurance and delivery to Rehoboth, Bethany Beach, Lewes & statewide. Call 1-844-844-6638."
+        title="Delaware Golf Cart Rentals | Daily, Weekly & Seasonal | Delaware Golf Carts"
+        description="Delaware golf cart rentals delivered statewide. Rent street-legal carts daily, weekly, or seasonal with insurance and delivery to Rehoboth Beach, Bethany Beach, Lewes & beyond. Call 1-844-844-6638."
         canonicalUrl={`${SITE}/rentals`}
         image="/attached_assets/generated_images/blog-de-rentals-guide.png"
         imageAlt="Family riding a street-legal electric golf cart rental on a Delaware coastal street"
@@ -250,7 +250,15 @@ export default function RentalsPage() {
                 telephone: "+1-844-844-6638",
                 url: SITE,
               },
-              areaServed: { "@type": "State", name: "Delaware" },
+              areaServed: [
+                { "@type": "State", name: "Delaware" },
+                { "@type": "City", name: "Rehoboth Beach" },
+                { "@type": "City", name: "Bethany Beach" },
+                { "@type": "City", name: "Lewes" },
+                { "@type": "City", name: "Dewey Beach" },
+                { "@type": "City", name: "Fenwick Island" },
+                { "@type": "City", name: "South Bethany" },
+              ],
               description:
                 "Daily, weekly, and seasonal street-legal golf cart rentals delivered throughout Delaware.",
               url: `${SITE}/rentals`,
@@ -272,7 +280,7 @@ export default function RentalsPage() {
         <section className="relative py-20 px-4 bg-gradient-to-r from-theme-primary to-blue-700 text-white bg-cover bg-center bg-no-repeat" style={getHeroBackgroundStyle("rentals")}>
           <div className="max-w-7xl mx-auto text-center">
             <h1 className="text-5xl font-bold mb-6">
-              Golf Cart Rentals in Delaware
+              Delaware Golf Cart Rentals
             </h1>
             <p className="text-xl mb-8 max-w-3xl mx-auto">
               Rent premium street-legal electric golf carts throughout Delaware — from Rehoboth Beach and Bethany Beach to Lewes and beyond. Daily, weekly, and seasonal options perfect for vacations, events, and special occasions.
@@ -383,6 +391,109 @@ export default function RentalsPage() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Rentals by Beach Town */}
+        <section className="py-16 px-4 bg-gray-50">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold mb-4 text-gray-900">
+                Golf Cart Rentals by Delaware Beach Town
+              </h2>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                We deliver street-legal golf cart rentals throughout coastal Sussex County. Pick your
+                town for delivery details, or call us to reserve your cart.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-theme-primary">
+                    Bethany Beach Golf Cart Rentals
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 leading-relaxed mb-4">
+                    A favorite in the Quiet Resorts, Bethany Beach is made for cruising. We deliver
+                    fully charged, street-legal carts right to your rental home so you can roll to
+                    the boardwalk, the bandstand, and dinner along Garfield Parkway without hunting
+                    for parking. Weekly rentals are the most popular choice for beach-week families.
+                  </p>
+                  <Link
+                    href="/bethany-beach-golf-carts"
+                    className="text-theme-orange underline font-medium"
+                  >
+                    Bethany Beach golf carts &amp; service area →
+                  </Link>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-theme-primary">
+                    Rehoboth Beach Golf Cart Rentals
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 leading-relaxed mb-4">
+                    In the Nation's Summer Capital, a golf cart is the easy way to skip the parking
+                    crunch and get from your stay to the boardwalk, Tanger Outlets, and the
+                    restaurants downtown. We deliver daily, weekly, and seasonal rentals throughout
+                    Rehoboth Beach and neighboring Dewey Beach.
+                  </p>
+                  <Link
+                    href="/rehoboth-beach-golf-carts"
+                    className="text-theme-orange underline font-medium"
+                  >
+                    Rehoboth Beach golf carts &amp; service area →
+                  </Link>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-theme-primary">
+                    Lewes Golf Cart Rentals
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 leading-relaxed mb-4">
+                    Explore the First Town in the First State on two charged batteries. A rental cart
+                    is a charming way to move between historic downtown Lewes, Lewes Beach, and Cape
+                    Henlopen State Park. We deliver street-legal carts to homes and rental properties
+                    across Lewes.
+                  </p>
+                  <Link
+                    href="/lewes-golf-carts"
+                    className="text-theme-orange underline font-medium"
+                  >
+                    Lewes golf carts &amp; service area →
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
+
+            <p className="text-gray-700 leading-relaxed text-center mt-10 max-w-3xl mx-auto">
+              We also deliver golf cart rentals to{" "}
+              <Link href="/dewey-beach-golf-carts" className="text-theme-orange underline">
+                Dewey Beach
+              </Link>
+              ,{" "}
+              <Link href="/fenwick-island-golf-carts" className="text-theme-orange underline">
+                Fenwick Island
+              </Link>
+              ,{" "}
+              <Link href="/south-bethany-golf-carts" className="text-theme-orange underline">
+                South Bethany
+              </Link>
+              , and communities across Sussex County. Don't see your town?{" "}
+              <a href="tel:1-844-844-6638" className="text-theme-orange underline font-medium">
+                Call 1-844-844-6638
+              </a>{" "}
+              to check delivery.
+            </p>
           </div>
         </section>
 
