@@ -1,3 +1,4 @@
 - [Stale template sitemaps](stale-template-sitemaps.md) — RESOLVED: /sitemap.xml & /robots.txt now served from `public/` (correct DE domain); `client/public/` copies are stale wrong-domain leftovers — don't edit those.
 - [Location pages enrichment](location-pages-enrichment.md) — 58 towns share one template; nearby links computed from coordinates (no fabrication); reviews are prompts only, never fake. Template now has optional `coastal` prop for beach towns.
 - [Schema clone-rot](schema-clone-rot.md) — structured-data layer still describes "Lackawanna County PA" sitewide + has fabricated 4.8/156 rating & fake review authors; remove fabrications, get consent for full DE cleanup.
+- [Deploy HTTPS redirect](deploy-https-redirect.md) — never force app-level HTTPS redirect; it 302s the plain-HTTP healthcheck probe and fails publishing.

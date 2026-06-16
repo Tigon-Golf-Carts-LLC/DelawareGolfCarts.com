@@ -9,12 +9,10 @@ app.use(express.urlencoded({ extended: false }));
 
 // Security headers for SSL/HTTPS
 app.use((req, res, next) => {
-  // Force HTTPS redirect
-  if (req.header('x-forwarded-proto') !== 'https' && process.env.NODE_ENV === 'production') {
-    res.redirect(`https://${req.header('host')}${req.url}`);
-    return;
-  }
-  
+  // Note: TLS is terminated at Replit's edge, which already enforces HTTPS.
+  // Do NOT redirect to HTTPS here — the deployment healthcheck probes the app
+  // over plain HTTP on an internal port and a redirect makes it fail.
+
   // Security headers
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   res.setHeader('X-Content-Type-Options', 'nosniff');

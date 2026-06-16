@@ -1065,11 +1065,11 @@ router.post("/api/contact", async (req, res) => {
 });
 router.get("/sitemap.xml", (req, res) => {
   res.set("Content-Type", "application/xml");
-  res.sendFile("sitemap.xml", { root: "client/public" });
+  res.sendFile("sitemap.xml", { root: "public" });
 });
 router.get("/robots.txt", (req, res) => {
   res.set("Content-Type", "text/plain");
-  res.sendFile("robots.txt", { root: "client/public" });
+  res.sendFile("robots.txt", { root: "public" });
 });
 var routes_default = router;
 
@@ -1186,10 +1186,6 @@ var app = express2();
 app.use(express2.json());
 app.use(express2.urlencoded({ extended: false }));
 app.use((req, res, next) => {
-  if (req.header("x-forwarded-proto") !== "https" && process.env.NODE_ENV === "production") {
-    res.redirect(`https://${req.header("host")}${req.url}`);
-    return;
-  }
   res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
