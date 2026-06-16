@@ -25,10 +25,12 @@ export default function HomePage() {
     <div className="min-h-screen">
       {/* SEO and Schema Markup */}
       <SEOHead 
-        autoGenerate={true}
-        pageType="home"
-        pageName="home"
-        h1Text="Delaware Golf Carts - Statewide Premier Dealership"
+        pageConfig={{
+          pageType: "home",
+          pageName: "home",
+          title: "Delaware Golf Carts | Sales, Rentals & Leasing | Sussex County, DE",
+          customDescription: "Golf cart sales in Delaware from your authorized Denago & Evolution dealer. New carts, rentals & leasing statewide. Call 1-844-844-6638 or get a quote today.",
+        }}
         canonicalUrl="https://delawaregolfcarts.com/"
         ogType="website"
       />

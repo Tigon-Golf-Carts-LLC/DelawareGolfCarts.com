@@ -14,6 +14,7 @@ import DenagoPage from "@/pages/DenagoPage";
 import EvolutionPage from "@/pages/EvolutionPage";
 import DenagoDealerPage from "@/pages/DenagoDealerPage";
 import EvolutionClassic4ProPage from "@/pages/EvolutionClassic4ProPage";
+import GolfCartSalesPage from "@/pages/GolfCartSalesPage";
 import VehicleDetailPage from "@/pages/VehicleDetailPage";
 import ContactPage from "@/pages/ContactPage";
 import ThankYouPage from "@/pages/ThankYouPage";
@@ -162,6 +163,7 @@ export default function App() {
             <Route path="/evolution" component={EvolutionPage} />
             <Route path="/denago-golf-carts-delaware" component={DenagoDealerPage} />
             <Route path="/evolution-classic-4-pro-delaware" component={EvolutionClassic4ProPage} />
+            <Route path="/golf-cart-sales-delaware" component={GolfCartSalesPage} />
             <Route path="/vehicle/:id" component={VehicleDetailPage} />
             <Route path="/vehicles/:id" component={VehicleDetailPage} />
             <Route path="/contact" component={ContactPage} />

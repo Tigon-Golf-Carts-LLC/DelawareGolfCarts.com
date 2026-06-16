@@ -6,7 +6,8 @@ description: The served sitemap.xml is for the wrong business/domain — a lefto
 The site is **Delaware Golf Carts** (delawaregolfcarts.com), but the sitemap files are stale clones from other golf-cart sites:
 - `client/public/sitemap.xml` — the SERVED one (server/routes.ts `/sitemap.xml` sends `client/public/sitemap.xml`) — points to `carbongolfcarts.com` / "Lehigh County, PA".
 - root `./sitemap.xml` — points to `lackawannagolfcarts.com`.
-- Neither mentions Delaware. replit.md claims a Delaware sitemap was "rebuilt" but the actual files contradict that.
+- `public/sitemap.xml` — the ONLY correct-domain sitemap (delawaregolfcarts.com), but it is NOT served. Switching the route to serve this instead of `client/public/sitemap.xml` is the cleanest fix (needs user consent — affects whole-site indexing).
+- Neither served file mentions Delaware. replit.md claims a Delaware sitemap was "rebuilt" but the actual served file contradicts that.
 
 **Why:** This repo was cloned from another golf-cart dealership template and the sitemap was never regenerated for Delaware.
 

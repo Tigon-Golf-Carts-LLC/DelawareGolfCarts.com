@@ -22,6 +22,7 @@ export default function Footer() {
               <h4 className="text-gray-900 font-semibold text-sm mb-2">Navigation</h4>
               <ul className="space-y-2">
                 <li><Link href="/" className="text-gray-600 hover:text-gray-900 text-sm">Home</Link></li>
+                <li><Link href="/golf-cart-sales-delaware" className="text-gray-600 hover:text-gray-900 text-sm">Golf Cart Sales</Link></li>
                 <li><Link href="/inventory" className="text-gray-600 hover:text-gray-900 text-sm">Inventory</Link></li>
                 <li><Link href="/rentals" className="text-gray-600 hover:text-gray-900 text-sm">Rentals</Link></li>
                 <li><Link href="/golf-cart-lease" className="text-gray-600 hover:text-gray-900 text-sm">Lease</Link></li>
@@ -77,6 +78,7 @@ export default function Footer() {
               <h4 className="text-gray-900 font-semibold text-sm mb-3">Navigation</h4>
               <ul className="space-y-2">
                 <li><Link href="/" className="text-gray-600 hover:text-gray-900 text-sm">Home</Link></li>
+                <li><Link href="/golf-cart-sales-delaware" className="text-gray-600 hover:text-gray-900 text-sm">Golf Cart Sales</Link></li>
                 <li><Link href="/inventory" className="text-gray-600 hover:text-gray-900 text-sm">Inventory</Link></li>
                 <li><Link href="/rentals" className="text-gray-600 hover:text-gray-900 text-sm">Rentals</Link></li>
                 <li><Link href="/golf-cart-lease" className="text-gray-600 hover:text-gray-900 text-sm">Lease</Link></li>
